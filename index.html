@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picnic in Lagos: Register Your Interest</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Register your interest in a picnic experience in Lagos. Spaces are limited.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="napkin">
+    <h1>Your Next Favourite Memory Starts Here.</h1>
+    <p class="lead">Good people, fresh air, and memorable moments. We’re putting together a picnic experience in Lagos, and we’d love to know if you’re interested in joining us.</p>
+    <p class="notice"><strong>Spaces are limited.</strong> Register your interest below for a chance to receive an official invitation. Submitting this form does not guarantee attendance.</p>
+    <a class="btn" href="#register" id="cta">Register Your Interest</a>
+  </div>
+</header>
+
+<main id="register">
+  <section id="formView" class="card" aria-labelledby="formTitle">
+    <h2 id="formTitle">Tell us about you</h2>
+    <p class="hint">Fields marked <span class="req">*</span> are required.</p>
+    <form id="form" novalidate>
+      <div class="field"><label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+        <input id="name" name="name" type="text" autocomplete="given-name" maxlength="60" required>
+        <p class="err" id="err-name" role="alert"></p></div>
+
+      <div class="field"><label for="surname">Surname <span class="req" aria-hidden="true">*</span></label>
+        <input id="surname" name="surname" type="text" autocomplete="family-name" maxlength="60" required>
+        <p class="err" id="err-surname" role="alert"></p></div>
+
+      <div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
+        <p class="err" id="err-email" role="alert"></p></div>
+
+      <div class="field"><label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0803 123 4567 or +234 803 123 4567" required>
+        <p class="err" id="err-phone" role="alert"></p></div>
+
+      <div class="field"><label for="school">School <span class="req" aria-hidden="true">*</span></label>
+        <input id="school" name="school" type="text" autocomplete="organization" maxlength="120" placeholder="Your school’s name" required>
+        <p class="err" id="err-school" role="alert"></p></div>
+
+      <div class="field"><label for="reason">Why should you be allowed to join? <span class="req" aria-hidden="true">*</span></label>
+        <p class="help" id="reason-help">Tell us why you’d like to attend and what you would bring to the experience.</p>
+        <textarea id="reason" name="reason" rows="5" maxlength="1500" aria-describedby="reason-help" placeholder="Tell us why you’d love to be part of this picnic…" required></textarea>
+        <p class="err" id="err-reason" role="alert"></p></div>
+
+      <div class="field"><label for="profession">Profession (Optional)</label>
+        <input id="profession" name="profession" type="text" maxlength="80" placeholder="Student, designer, developer, entrepreneur, etc.">
+        <p class="err" id="err-profession" role="alert"></p></div>
+
+      <div class="field"><label for="area">Location / area within Lagos <span class="req" aria-hidden="true">*</span></label>
+        <p class="help" id="area-help">Enter the area in Lagos where you are currently based.</p>
+        <input id="area" name="area" type="text" maxlength="80" aria-describedby="area-help" placeholder="e.g. Ikeja, Yaba, Agege, Lekki, Surulere" required>
+        <p class="err" id="err-area" role="alert"></p></div>
+
+      <fieldset class="field" aria-describedby="err-proximity">
+        <legend>How close are you to Ikeja? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="proximity" value="Very close"><span>Very close</span></label>
+          <label class="choice"><input type="radio" name="proximity" value="Close"><span>Close</span></label>
+          <label class="choice"><input type="radio" name="proximity" value="Not close"><span>Not close</span></label>
+        </div>
+        <p class="err" id="err-proximity" role="alert"></p>
+      </fieldset>
+
+      <fieldset class="field" aria-describedby="err-availability">
+        <legend>Will you be available to attend? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="availability" value="Yes"><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="availability" value="No"><span>No</span></label>
+        </div>
+        <p class="err" id="err-availability" role="alert"></p>
+      </fieldset>
+
+      <div class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <p class="err form-err" id="err-form" role="alert"></p>
+      <button class="btn submit" type="submit" id="submit">Submit My Interest</button>
+    </form>
+  </section>
+
+  <section id="thanks" class="card thanks" hidden tabindex="-1" aria-labelledby="thanksTitle">
+    <h2 id="thanksTitle">Thank You for Your Interest!</h2>
+    <p>We’ve received your response. We’re looking forward to seeing the interest in this picnic! Please note that spaces are limited, and submitting this form does not guarantee attendance. Selected individuals will receive the official invitation and event details privately.</p>
+    <p>Keep an eye on your email for updates.</p>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+:root{
+  --forest:#1f3d2b; --forest-2:#2d5a3f; --sage:#a9bfa0; --sage-soft:#e3ebdd;
+  --cream:#fbf6e6; --yellow:#f2d45c; --ink:#16241b; --muted:#4b5f52; --danger:#a1281c;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:17px;
+  padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,.h-sm{font-family:"Bricolage Grotesque","Figtree",system-ui,sans-serif;color:var(--forest);line-height:1.1;margin:0}
+
+/* Hero: a picnic blanket (gingham) with a napkin on top */
+.hero{
+  padding:max(20px,env(safe-area-inset-top)) 16px 36px;
+  background:
+    repeating-linear-gradient(0deg,rgba(31,61,43,.22) 0 22px,transparent 22px 44px),
+    repeating-linear-gradient(90deg,rgba(31,61,43,.22) 0 22px,transparent 22px 44px),
+    var(--sage-soft);
+  display:flex;justify-content:center
+}
+.napkin{background:var(--cream);max-width:620px;width:100%;margin-top:28px;padding:28px 22px 30px;border-radius:6px;
+  border:2px solid var(--forest);box-shadow:8px 8px 0 var(--forest)}
+.napkin h1{font-size:clamp(2.2rem,9vw,3.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px;text-wrap:balance}
+.lead{font-size:1.1rem;margin:0 0 16px;max-width:52ch}
+.notice{background:var(--yellow);border-radius:8px;padding:12px 14px;margin:0 0 22px;font-size:.98rem;color:var(--ink)}
+
+.btn{display:inline-block;background:var(--forest);color:var(--cream);font:600 1.05rem "Figtree",sans-serif;text-decoration:none;
+  border:2px solid var(--forest);border-radius:999px;padding:14px 26px;min-height:48px;cursor:pointer;text-align:center}
+.btn:hover{background:var(--forest-2)}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--forest)}
+.btn.ghost:hover{background:var(--sage-soft)}
+.btn.small{padding:9px 18px;min-height:40px;font-size:.95rem}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.btn:focus-visible{outline-color:#8a6d00}
+
+main{max-width:620px;margin:0 auto;padding:28px 16px 56px}
+.card{background:#fff;border:1.5px solid var(--sage);border-radius:var(--radius);padding:24px 20px}
+h2{font-size:1.7rem;margin-bottom:6px}
+.hint{color:var(--muted);margin:0 0 22px;font-size:.95rem}
+.req{color:var(--danger);font-weight:700}
+
+.field{margin:0 0 20px;border:0;padding:0;min-width:0}
+label,legend{display:block;font-weight:600;margin-bottom:6px;padding:0}
+.help{margin:-2px 0 8px;color:var(--muted);font-size:.93rem}
+input[type=text],input[type=email],input[type=tel],input[type=password],textarea,select{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--cream);border:1.5px solid #7f9a85;border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{resize:vertical;min-height:130px}
+input::placeholder,textarea::placeholder{color:#6b7c70}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--yellow);border-color:var(--forest)}
+[aria-invalid=true]{border-color:var(--danger);background:#fff7f5}
+
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{margin:0;font-weight:500;position:relative;flex:1 1 120px}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{display:block;text-align:center;padding:13px 14px;min-height:48px;border:1.5px solid #7f9a85;border-radius:10px;background:var(--cream)}
+.choice input:checked+span{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.choice input:focus-visible+span{outline:3px solid var(--forest);outline-offset:3px}
+
+.err{display:none;color:var(--danger);font-size:.92rem;font-weight:500;margin:6px 0 0}
+.err.show{display:block}
+.form-err{margin:0 0 14px;padding:10px 12px;background:#fdecea;border-radius:8px}
+.submit{width:100%;font-size:1.1rem}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.thanks{border-color:var(--forest);background:var(--sage-soft)}
+.thanks:focus{outline:none}
+.thanks h2{font-size:2rem;margin-bottom:12px}
+.thanks p{margin:0 0 12px;max-width:56ch}
+
+@media (min-width:700px){
+  .napkin{padding:40px 44px 44px;margin-top:48px}
+  .card{padding:34px 36px}
+}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
